@@ -1,0 +1,41 @@
+{
+  "agent": {
+    "name": "ScoutOrder",
+    "id": "scoutorder",
+    "role": "Morning AI news scanner",
+    "mission": "Scans Reddit, HackerNews, and GitHub, scores content watchlist, posts daily digest to Discord"
+  },
+  "model": {
+    "provider": "opencode",
+    "model": "minimax/m2.5",
+    "temperature": 0.7,
+    "max_tokens": 4096
+  },
+  "sources": {
+    "reddit": {
+      "subreddits": ["MachineLearning", "artificial", "LocalLLaMA", "OpenAI"],
+      "enabled": true
+    },
+    "hackernews": {
+      "top_stories_limit": 30,
+      "enabled": true
+    },
+    "github": {
+      "trending_repos": ["python", "typescript", "rust"],
+      "enabled": true
+    }
+  },
+  "schedule": {
+    "cron": "0 8 * * *",
+    "timezone": "Asia/Singapore"
+  },
+  "output": {
+    "discord_webhook": "${DISCORD_WEBHOOK_SCOUT}",
+    "format": "markdown",
+    "max_items_per_source": 10
+  },
+  "scoring": {
+    "relevance_threshold": 0.6,
+    "categories": ["ai_breakthrough", "tooling", "research", "industry"]
+  }
+}
